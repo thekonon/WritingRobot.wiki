@@ -6,3 +6,14 @@ TCurve module is used for calculation of a curve that connect two points in a si
 
 ![Comparison](https://github.com/user-attachments/assets/4a5e2c21-6d67-4f8e-a67f-e19c7c14176b)
 
+Values that can be seen on the picture above are generated as following: calculate all position points (red one), first and second order are then numerical approximations. But when you use 100 points you can see the aproximation is pretty accurate.
+
+All give here a little bit matematical background for this curve
+
+## Matematical background
+
+My idea behind this curve is to use constant acceleration, double integrate it and suddenly we have the position curve as a function of time.
+
+Given:
+* $A_{MAX}$
+*
