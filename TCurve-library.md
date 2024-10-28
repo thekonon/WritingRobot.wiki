@@ -77,4 +77,4 @@ $c_4 = -A_{MAX} \cdot (\frac{t_{max}^2}{4})$
 | Time           | Acceleration $q(t)$ |
 |-----------------|-----------------------|
 | t < $t_{max}/2$ |   $A_{MAX} \cdot \frac{t^2}{2} + c_3$ |
-| t > $t_{max}/2$ |   $-A_{MAX} \cdot \frac{t^2}{2} + A_{MAX} \cdot t_{max} \cdot t + -A_{MAX} \cdot (\frac{t_{max}^2}{4})$ |
+| t > $t_{max}/2$ |   $-A_{MAX} \cdot \frac{t^2}{2} + A_{MAX} \cdot t_{max} \cdot t -A_{MAX} \cdot (\frac{t_{max}^2}{4})$ |
