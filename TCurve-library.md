@@ -16,4 +16,65 @@ My idea behind this curve is to use constant acceleration, double integrate it a
 
 Given:
 * $A_{MAX}$
-*
+* $\Delta q$
+
+The acceleration can be written as piecewise function:
+
+| Time           | Acceleration $a(t)$ |
+|-----------------|-----------------------|
+| t < $t_{max}/2$ |   $A_{MAX}$ |
+| t > $t_{max}/2$ | - $A_{MAX}$ |
+
+Now we can integrate it to get a velocity
+
+| Time           | Acceleration $v(t)$ |
+|-----------------|-----------------------|
+| t < $t_{max}/2$ |   $A_{MAX} \cdot t + c_1$ |
+| t > $t_{max}/2$ | - $A_{MAX} \cdot t + c_2$ |
+
+And calculate a integration constants:
+
+$v_1(0) = 0 \longrightarrow c_1 = 0$
+
+Calculation of $c_1$ is trivial, issue is with $c_2$:
+
+$v_1(\frac{t_{max}}{2}) = v_2(\frac{t_{max}}{2})$
+
+$A_{MAX} \cdot \frac{t_{max}}{2} = -A_{MAX} \cdot \frac{t_{max}}{2} + c_2$
+
+$2\cdot A_{MAX} \cdot \frac{t_{max}}{2} = c_2$
+
+$c_2 = A_{MAX} \cdot t_{max}$
+
+Finnaly we get:
+
+| Time           | Acceleration $v(t)$ |
+|-----------------|-----------------------|
+| t < $t_{max}/2$ |   $A_{MAX} \cdot t$ |
+| t > $t_{max}/2$ | - $A_{MAX} \cdot t + A_{MAX} \cdot t_{max}$ |
+
+And position can be calculated using another integration:
+
+| Time           | Acceleration $q(t)$ |
+|-----------------|-----------------------|
+| t < $t_{max}/2$ |   $A_{MAX} \cdot \frac{t^2}{2} + c_3$ |
+| t > $t_{max}/2$ |   $-A_{MAX} \cdot \frac{t^2}{2} + A_{MAX} \cdot t_{max} \cdot t + c_4$ |
+
+Again conditions for position:
+
+$q_1(0) = 0 \longrightarrow c_3 = 0$
+
+$q_1(\frac{t_{max}}{2}) = q_2(\frac{t_{max}}{2})$
+
+$A_{MAX} \cdot \frac{(\frac{t_{max}}{2})^2}{2} = -A_{MAX} \cdot \frac{(\frac{t_{max}}{2})^2}{2} + A_{MAX} \cdot t_{max} \cdot (\frac{t_{max}}{2}) + c_4$
+
+$A_{MAX} \cdot (\frac{t_{max}}{2})^2 - A_{MAX} \cdot t_{max} \cdot (\frac{t_{max}}{2}) = c_4$
+
+$A_{MAX} \cdot (\frac{t_{max}^2}{4}) - A_{MAX} \cdot \cdot (\frac{t_{max}^2}{2}) = c_4$
+
+$c_4 = -A_{MAX} \cdot (\frac{t_{max}^2}{4})$
+
+| Time           | Acceleration $q(t)$ |
+|-----------------|-----------------------|
+| t < $t_{max}/2$ |   $A_{MAX} \cdot \frac{t^2}{2} + c_3$ |
+| t > $t_{max}/2$ |   $-A_{MAX} \cdot \frac{t^2}{2} + A_{MAX} \cdot t_{max} \cdot t + -A_{MAX} \cdot (\frac{t_{max}^2}{4})$ |
