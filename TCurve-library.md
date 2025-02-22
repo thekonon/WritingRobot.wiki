@@ -177,3 +177,21 @@ if (time < curve->settings.t_mid) {
             - curve->settings.a_max * new_time * new_time / 2) * curve->settings.sign;
 }
 ```
+
+# True TCurve
+
+In previos section was matematically derived how to implement SCurve part of TCurve library. In reallity I'd like to limit velocity to certain maximum. For that reason true TCurve have to be implemented.
+
+## SCurve vs TCurve
+
+SCurve takes only constant acceleration in consideration. What if the required distance is too great and we reach very high velocities? Our mechanical system can be damaged from normal forces (in circular movement) or Coriolis corces. Due to this limitaion I have to introduce true TCurve. It has similar properties as SCurve, but it limits maximal velocity. So new plan is:
+
+- Use constant acceleration to speed up
+- If we reach maximum velocity, stop acceleration and use maximum velocity to travel
+- use constnant deceleration to slow down
+
+It complicates our computation, but its manageble.
+
+## True TCurve computation
+
+
