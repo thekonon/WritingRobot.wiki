@@ -2,71 +2,100 @@ In this section will be described the structures, functions and mainly usage of 
 
 # About
 
-TCurve module is used for calculation of a curve that connect two points in a single dimension space. I made it to easily implement constant acceleration and deceleration. On the following picture you can see what is what the library procudes. Its main goal is to return value of position (red line), that was made by double integration of the blue line (acceleration). Thanks to the fact that force is proporcional to the second deritive of position, this curve is constant force curve.
+TCurve module is used for calculation of a curve that connect two points in a single dimension space. Curve uses 3 different regions - constant accerarion, constant velocity and constant deleration. On the following picture you can see what is what the library procudes. Its main goal is to return value of position, that was made by double integration of accelearion. Thanks to the fact that force is proporcional to acceleration, this curve requires constant or zero force.
 
-![Comparison](https://github.com/user-attachments/assets/4a5e2c21-6d67-4f8e-a67f-e19c7c14176b)
-
-Values that can be seen on the picture above are generated as following: calculate all position points (red one), first and second order are then numerical approximations. But when you use 100 points you can see the aproximation is pretty accurate.
-
-All give here a little bit matematical background for this curve
+![Position](https://github.com/user-attachments/assets/6967f461-dc5d-436d-81e9-2b983b3a401e)
 
 ## Matematical background
 
-My idea behind this curve is to use constant acceleration, double integrate it and suddenly we have the position curve as a function of time.
+My idea behind this curve is to use constant acceleration (or zero acceleration), double integrate it and suddenly we have the position curve as a function of time. Also its important to keep in mind there is maximal velocity, that mechanical system can withstand.
 
 Given:
 * $A_{MAX}$
+* $W_{MAX}$
 * $\Delta q$
 
 The acceleration can be written as piecewise function:
 
-| Time           | Acceleration $a(t)$ |
-|-----------------|-----------------------|
-| t < $t_{max}/2$ |   $A_{MAX}$ |
-| t > $t_{max}/2$ | - $A_{MAX}$ |
+| Time            | Acceleration $a(t)$ |
+|-----------------|---------------------|
+| t < $t_{1}$     |   $A_{MAX}$         |
+| $t_{1}$  < t < $t_{2}$ | 0            |
+| $t_{2}$  < t < $t_{MAX}$ | -$A_{MAX}$ |
 
 Now we can integrate it to get a velocity
 
-| Time           | Acceleration $v(t)$ |
-|-----------------|-----------------------|
-| t < $t_{max}/2$ |   $A_{MAX} \cdot t + c_1$ |
-| t > $t_{max}/2$ | - $A_{MAX} \cdot t + c_2$ |
+| Time            | Velocity $v(t)$       |
+|-----------------|---------------------------|
+| t < $t_{1}$     |   $A_{MAX} \cdot t + c_1$ |
+| $t_{1}$  < t < $t_{2}$ | c_3$ |
+| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + c_5$ |
 
 And calculate a integration constants:
 
+Velocity in first section:
+
 $v_1(0) = 0 \longrightarrow c_1 = 0$
 
-Calculation of $c_1$ is trivial, issue is with $c_2$:
+Velocity in second section is constant:
 
-$v_1(\frac{t_{max}}{2}) = v_2(\frac{t_{max}}{2})$
+$v_1(t_{1}) = v_2(t_{1})$
 
-$A_{MAX} \cdot \frac{t_{max}}{2} = -A_{MAX} \cdot \frac{t_{max}}{2} + c_2$
+$A_{MAX} \cdot t_{1} = c_3$
 
-$2\cdot A_{MAX} \cdot \frac{t_{max}}{2} = c_2$
+And last section:
 
-$c_2 = A_{MAX} \cdot t_{max}$
+$v_2(t_{2}) = v_3(t_{2})$
+
+$A_{MAX} \cdot t_{1} = - A_{MAX} \cdot t_2 + c_5$
+$A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2 = c_5$
+
+We also know, velocity in the end have to be zero:
+
+$v_3(t_{max}) = 0$
+
+$- A_{MAX} \cdot t_{MAX} + A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2 = 0$
+
+We can divide whole equation by $A_{MAX}$ (its non - zero) and get important relation:
+
+$t_{max} = t_1 + t_2$
+
+This equation basicly tells us, that both sections with non-zero second deritive has the same time length. It will be usefull later.
 
 Finnaly we get:
 
-| Time           | Acceleration $v(t)$ |
-|-----------------|-----------------------|
-| t < $t_{max}/2$ |   $A_{MAX} \cdot t$ |
-| t > $t_{max}/2$ | - $A_{MAX} \cdot t + A_{MAX} \cdot t_{max}$ |
+| Time            | Velocity $v(t)$       |
+|-----------------|---------------------------|
+| t < $t_{1}$     |   $A_{MAX} \cdot t$ |
+| $t_{1}$  < t < $t_{2}$ | $A_{MAX} \cdot t_{1}$ |
+| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2$ |
 
-And position can be calculated using another integration:
+Now we can integrate it again and get:
 
-| Time           | Acceleration $q(t)$ |
-|-----------------|-----------------------|
-| t < $t_{max}/2$ |   $A_{MAX} \cdot \frac{t^2}{2} + c_3$ |
-| t > $t_{max}/2$ |   $-A_{MAX} \cdot \frac{t^2}{2} + A_{MAX} \cdot t_{max} \cdot t + c_4$ |
+| Time            | Position $q(t)$       |
+|-----------------|---------------------------|
+| t < $t_{1}$     |   $A_{MAX} \cdot \frac{t^2}{2} + c_1\cdot t + c_2$ |
+| $t_{1}$  < t < $t_{2}$ | $c_3\cdot t + c_4$ |
+| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + c_5\cdot t \cdot c_6$ |
+
+Or with known constant substitution:
+
+
+| Time            | Position $q(t)$       |
+|-----------------|---------------------------|
+| t < $t_{1}$     |   $A_{MAX} \cdot \frac{t^2}{2} + c_2$ |
+| $t_{1}$  < t < $t_{2}$ | $A_{MAX} \cdot t_{1}\cdot t + c_4$ |
+| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t \cdot c_6$ |
 
 Again conditions for position:
 
-$q_1(0) = 0 \longrightarrow c_3 = 0$
+$q_1(0) = 0 \longrightarrow c_2 = 0$
 
-$q_1(\frac{t_{max}}{2}) = q_2(\frac{t_{max}}{2})$
+$q_1(t_{1}) = q_2(t_{1})$
 
-$A_{MAX} \cdot \frac{(\frac{t_{max}}{2})^2}{2} = -A_{MAX} \cdot \frac{(\frac{t_{max}}{2})^2}{2} + A_{MAX} \cdot t_{max} \cdot (\frac{t_{max}}{2}) + c_4$
+$A_{MAX} \cdot \frac{t_1^2}{2} = A_{MAX} \cdot t_{1}\cdot t_1 + c_4$
+
+$-A_{MAX} \cdot \frac{t_1^2}{2} = + c_4$
 
 $A_{MAX} \cdot (\frac{t_{max}}{2})^2 - A_{MAX} \cdot t_{max} \cdot (\frac{t_{max}}{2}) = c_4$
 
