@@ -2,7 +2,7 @@ In this section will be described the structures, functions and mainly usage of 
 
 # About
 
-TCurve module is used for calculation of a curve that connect two points in a single dimension space. Curve uses 3 different regions - constant accerarion, constant velocity and constant deleration. On the following picture you can see what is what the library procudes. Its main goal is to return value of position, that was made by double integration of accelearion. Thanks to the fact that force is proporcional to acceleration, this curve requires constant or zero force.
+TCurve module is used for calculation of a curve that connect two points in a single dimension space. Curve uses 3 different regions - constant accerarion, constant velocity and constant deleration. On the following picture you can see what is what the library produces. Its main goal is to return value of position, that was made by double integration of acceleration. Thanks to the fact that force is proporcional to acceleration, this curve requires constant or zero force.
 
 ![Position](https://github.com/user-attachments/assets/6967f461-dc5d-436d-81e9-2b983b3a401e)
 
@@ -21,7 +21,7 @@ The acceleration can be written as piecewise function:
 |-----------------|---------------------|
 | t < $t_{1}$     |   $A_{MAX}$         |
 | $t_{1}$  < t < $t_{2}$ | 0            |
-| $t_{2}$  < t < $t_{MAX}$ | -$A_{MAX}$ |
+| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX}$ |
 
 Now we can integrate it to get a velocity
 
@@ -33,11 +33,11 @@ Now we can integrate it to get a velocity
 
 And calculate a integration constants:
 
-Velocity in first section:
+Velocity in the begining:
 
 $v_1(0) = 0 \longrightarrow c_1 = 0$
 
-Velocity in second section is constant:
+Velocity in second section is continuous with first section:
 
 $v_1(t_{1}) = v_2(t_{1})$
 
@@ -76,7 +76,7 @@ Now we can integrate it again and get:
 |-----------------|---------------------------|
 | t < $t_{1}$     |   $A_{MAX} \cdot \frac{t^2}{2} + c_1\cdot t + c_2$ |
 | $t_{1}$  < t < $t_{2}$ | $c_3\cdot t + c_4$ |
-| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + c_5\cdot t \cdot c_6$ |
+| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + c_5\cdot t + c_6$ |
 
 Or with known constant substitution:
 
@@ -85,17 +85,25 @@ Or with known constant substitution:
 |-----------------|---------------------------|
 | t < $t_{1}$     |   $A_{MAX} \cdot \frac{t^2}{2} + c_2$ |
 | $t_{1}$  < t < $t_{2}$ | $A_{MAX} \cdot t_{1}\cdot t + c_4$ |
-| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t \cdot c_6$ |
+| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t + c_6$ |
 
 Again conditions for position:
 
 $q_1(0) = 0 \longrightarrow c_2 = 0$
 
+First and second segment have to be continuous
+
 $q_1(t_{1}) = q_2(t_{1})$
 
 $A_{MAX} \cdot \frac{t_1^2}{2} = A_{MAX} \cdot t_{1}\cdot t_1 + c_4$
 
-$-A_{MAX} \cdot \frac{t_1^2}{2} = + c_4$
+$-A_{MAX} \cdot \frac{t_1^2}{2} = c_4$
+
+And second and third segment have to be continuous
+
+$q_2(t_2) =  q_3(t_2)$
+
+A_{MAX} \cdot t_{1}\cdot t -A_{MAX} \cdot \frac{t_1^2}{2} = - A_{MAX} \cdot t + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t + c_6$
 
 $A_{MAX} \cdot (\frac{t_{max}}{2})^2 - A_{MAX} \cdot t_{max} \cdot (\frac{t_{max}}{2}) = c_4$
 
