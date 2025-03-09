@@ -103,7 +103,7 @@ And second and third segment have to be continuous
 
 $q_2(t_2) =  q_3(t_2)$
 
-A_{MAX} \cdot t_{1}\cdot t -A_{MAX} \cdot \frac{t_1^2}{2} = - A_{MAX} \cdot t + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t + c_6$
+$A_{MAX} \cdot t_{1}\cdot t -A_{MAX} \cdot \frac{t_1^2}{2} = - A_{MAX} \cdot t + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t + c_6$
 
 $A_{MAX} \cdot (\frac{t_{max}}{2})^2 - A_{MAX} \cdot t_{max} \cdot (\frac{t_{max}}{2}) = c_4$
 
