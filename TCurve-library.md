@@ -85,7 +85,7 @@ Or with known constant substitution:
 |-----------------|---------------------------|
 | t < $t_{1}$     |   $A_{MAX} \cdot \frac{t^2}{2} + c_2$ |
 | $t_{1}$  < t < $t_{2}$ | $A_{MAX} \cdot t_{1}\cdot t + c_4$ |
-| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot t + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t + c_6$ |
+| $t_{2}$  < t < $t_{MAX}$ | - $A_{MAX} \cdot \frac{t^2}{2} + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t + c_6$ |
 
 Again conditions for position:
 
@@ -103,7 +103,9 @@ And second and third segment have to be continuous
 
 $q_2(t_2) =  q_3(t_2)$
 
-$A_{MAX} \cdot t_{1}\cdot t -A_{MAX} \cdot \frac{t_1^2}{2} = - A_{MAX} \cdot t + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t + c_6$
+$A_{MAX} \cdot t_{1}\cdot t_2 -A_{MAX} \cdot \frac{t_1^2}{2} = - A_{MAX} \cdot \frac{t_2^2}{2} + (A_{MAX} \cdot t_{1} + A_{MAX} \cdot t_2)\cdot t_2 + c_6$
+
+_______________
 
 $A_{MAX} \cdot (\frac{t_{max}}{2})^2 - A_{MAX} \cdot t_{max} \cdot (\frac{t_{max}}{2}) = c_4$
 
